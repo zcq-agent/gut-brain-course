@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体重、外在形象管理 · SuperiorMed 线上课程</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#14100D;overflow:hidden;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#F5EEE3;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0}
+#stage{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(1);transform-origin:center}
+.slide{position:absolute;inset:0;padding:44px 56px 70px;background:linear-gradient(150deg,#261D15 0%,#1B1511 55%,#151009 100%);opacity:0;pointer-events:none;transition:opacity .35s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+.slide::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#C9974F,#E6BC7A 45%,rgba(230,188,122,0) 90%);z-index:5}
+.head{margin-bottom:20px;position:relative;flex:none}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:#E6BC7A;border:1px solid rgba(230,188,122,.45);border-radius:999px;padding:3px 12px;margin-bottom:12px;background:rgba(201,151,79,.14)}
+h1.t{font-family:"Songti SC","STSong","SimSun",serif;font-size:30px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+h1.t em{font-style:normal;color:#E6BC7A}
+.sub{margin-top:7px;font-size:15px;color:#B5A68F}
+.en{font-family:Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:.18em;color:#B5A68F}
+.body{position:relative;height:calc(100% - 158px);display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}
+.g64{display:grid;grid-template-columns:6fr 4fr;gap:18px;flex:1;min-height:0}
+.g46{display:grid;grid-template-columns:4fr 6fr;gap:18px;flex:1;min-height:0}
+.g55{display:grid;grid-template-columns:5fr 5fr;gap:18px;flex:1;min-height:0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.card{background:#2A2117;border:1px solid rgba(230,188,122,.18);border-radius:14px;padding:18px 20px;min-height:0;overflow:hidden}
+.card.hl{background:linear-gradient(160deg,#4A3416,#6B4C1E 140%);border-color:rgba(230,188,122,.4)}
+.card.clin{background:linear-gradient(160deg,#22331F,#2E4A28 140%);border-color:rgba(140,200,150,.28)}
+.card h4{font-size:16.5px;color:#FFF;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h4::before{content:"";width:4px;height:16px;border-radius:2px;background:#E6BC7A;flex:none}
+.card.clin h4::before{background:#9ED0A4}
+.card h4 small{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:12px;color:#C8A96F;letter-spacing:.08em}
+.bullets{list-style:none;font-size:14.5px;line-height:1.62;color:#E9DFCB}
+.bullets li{padding-left:16px;position:relative;margin-bottom:8px}
+.bullets li::before{content:"▪";position:absolute;left:0;color:#E6BC7A;font-size:12px}
+.bullets li b{color:#fff}
+.bullets.sm{font-size:13.5px;line-height:1.55}
+.bullets.sm li{margin-bottom:6px}
+.strip{flex:none;background:rgba(201,151,79,.13);border:1px solid rgba(230,188,122,.3);border-radius:12px;padding:12px 18px;font-size:14.5px;line-height:1.6;color:#F7F1E4}
+.strip b{color:#E6BC7A}
+.strip.quote{font-family:"Songti SC",serif;text-align:center;font-size:16px;letter-spacing:.04em}
+.strip.clin{background:rgba(46,74,40,.28);border-color:rgba(140,200,150,.32);color:#EDF5EA}
+.foot{position:absolute;left:56px;right:56px;bottom:24px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#8A7F6C;letter-spacing:.05em;z-index:6}
+.foot .fpn{font-variant-numeric:tabular-nums;color:#B5A68F}
+.imgcard{background:#F5F1E8;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;position:relative;min-height:0}
+.imgcard.dark{background:#0C0906}
+.imgcard img{max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in;border-radius:6px}
+.imgcard .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(15,11,8,.92) 55%);color:#F5EEE3;font-size:12px;padding:22px 12px 8px;text-align:center;letter-spacing:.03em}
+.imgcard .cap b{color:#E6BC7A}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chip{font-size:14px;color:#F2E9D8;border:1px solid rgba(230,188,122,.4);background:rgba(201,151,79,.12);border-radius:999px;padding:7px 16px;letter-spacing:.06em}
+.chip.hot{color:#1E1610;background:linear-gradient(120deg,#E6BC7A,#D8A458);border-color:transparent;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats.g3{grid-template-columns:repeat(3,1fr)}
+.statcell{background:#2A2117;border:1px solid rgba(230,188,122,.22);border-radius:12px;padding:12px 14px;text-align:center}
+.statcell b{display:block;font-family:Georgia,serif;font-size:27px;color:#E6BC7A;line-height:1.15}
+.statcell b i{font-style:normal;font-size:15px}
+.statcell span{display:block;margin-top:4px;font-size:12px;color:#B5A68F;letter-spacing:.05em}
+.qslide{display:flex;align-items:center;justify-content:center;padding:60px;background-size:cover;background-position:center}
+.qwrap{max-width:940px;text-align:center;position:relative}
+.qwrap .kicker{margin-bottom:18px}
+.qwrap h1{font-family:"Songti SC","STSong",serif;font-size:44px;font-weight:800;line-height:1.35;text-shadow:0 2px 28px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.6)}
+.qwrap .qen{margin-top:16px;font-family:Georgia,serif;font-style:italic;font-size:16px;letter-spacing:.24em;color:#E6BC7A;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.qwrap .qnote{margin-top:26px;display:inline-block;background:rgba(20,15,10,.68);border:1px solid rgba(230,188,122,.35);border-radius:12px;padding:12px 22px;font-size:15px;color:#F2E9D8;line-height:1.7;backdrop-filter:blur(4px)}
+.divider{display:flex;flex-direction:column;justify-content:center;padding:60px;background-size:cover;background-position:center}
+.divider .chp{font-size:14px;letter-spacing:.5em;color:#E6BC7A;margin-bottom:18px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.divider h1{font-family:"Songti SC","STSong",serif;font-size:44px;font-weight:800;line-height:1.3;text-shadow:0 2px 24px rgba(0,0,0,.85)}
+.divider .den{margin-top:12px;font-family:Georgia,serif;font-style:italic;font-size:16px;letter-spacing:.22em;color:#E6BC7A;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.divider .note{margin-top:30px;max-width:760px;background:rgba(20,15,10,.66);border:1px solid rgba(230,188,122,.32);border-radius:12px;padding:14px 20px;font-size:14.5px;line-height:1.75;color:#EDE3CF;backdrop-filter:blur(4px)}
+.divider .note b{color:#E6BC7A}
+.cover{display:flex;flex-direction:column;justify-content:center;background-size:cover;background-position:center}
+.cover .brand{font-size:14px;letter-spacing:.35em;color:#E6BC7A;margin-bottom:24px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.cover h1{font-family:"Songti SC","STSong",serif;font-size:52px;font-weight:800;line-height:1.28;text-shadow:0 2px 30px rgba(0,0,0,.85)}
+.cover .cen{margin-top:14px;font-family:Georgia,serif;font-style:italic;font-size:17px;letter-spacing:.24em;color:#E6BC7A;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.cover .cta{margin-top:22px;font-size:16px;color:#EFE6D4;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.cover .meta{margin-top:34px;align-self:flex-start;max-width:640px;background:rgba(20,15,10,.68);border:1px solid rgba(230,188,122,.32);border-radius:12px;padding:14px 20px;font-size:13.5px;color:#EDE3CF;line-height:1.9;backdrop-filter:blur(4px)}
+.logos{display:flex;gap:16px;align-items:center}
+.logos img{height:50px;object-fit:contain}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#C9974F,#E6BC7A);width:0%;z-index:60;transition:width .3s ease}
+#hud{position:fixed;right:18px;bottom:14px;z-index:60;font-size:12px;color:#B5A68F;background:rgba(21,16,11,.85);border:1px solid rgba(230,188,122,.3);border-radius:999px;padding:5px 14px;letter-spacing:.06em;user-select:none}
+#hud b{color:#E6BC7A;font-variant-numeric:tabular-nums}
+#navhint{position:fixed;left:18px;bottom:14px;z-index:60;font-size:11.5px;color:#7C7261;background:rgba(21,16,11,.85);border:1px solid rgba(230,188,122,.2);border-radius:999px;padding:5px 12px;letter-spacing:.05em}
+#toc{position:fixed;top:14px;right:14px;z-index:70}
+#tocBtn{background:rgba(21,16,11,.9);color:#E6BC7A;border:1px solid rgba(230,188,122,.4);border-radius:999px;font-size:12.5px;letter-spacing:.1em;padding:7px 16px;cursor:pointer}
+#tocPanel{position:absolute;top:44px;right:0;background:rgba(21,16,11,.97);border:1px solid rgba(230,188,122,.35);border-radius:12px;padding:14px;display:none;max-height:70vh;overflow:auto;min-width:250px}
+#tocPanel.open{display:block}
+#tocPanel a{display:block;color:#E9DFCB;text-decoration:none;font-size:13px;line-height:1.5;padding:6px 10px;border-radius:8px}
+#tocPanel a:hover{background:rgba(201,151,79,.3);color:#fff}
+#tocPanel a b{color:#E6BC7A;margin-right:8px;font-variant-numeric:tabular-nums}
+#lb{position:fixed;inset:0;background:rgba(8,6,4,.94);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;cursor:zoom-out;padding:30px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 18px 70px rgba(0,0,0,.6)}
+#lb .lbcap{color:#B5A68F;font-size:13px;letter-spacing:.04em}
+#prev,#next{position:fixed;top:50%;transform:translateY(-50%);z-index:55;background:rgba(21,16,11,.55);border:1px solid rgba(230,188,122,.25);color:#E6BC7A;font-size:22px;width:44px;height:64px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+#prev{left:12px}#next{right:12px}
+#prev:hover,#next:hover{background:rgba(201,151,79,.4)}
+@media (max-width:760px){
+ html,body{overflow:auto;height:auto;background:#14100D}
+ #viewport{position:static}
+ #stage{position:static;width:100%;height:auto;transform:none}
+ .slide{position:relative;opacity:1;pointer-events:auto;height:auto;min-height:100vh;border-radius:0;margin-bottom:10px;padding:34px 22px 56px}
+ .body{height:auto;display:block}
+ .grid2,.g64,.g46,.g55,.grid3{display:block}
+ .col{gap:14px}
+ .card{margin-bottom:14px}
+ .imgcard{max-height:78vh;margin-bottom:14px}
+ .strip{margin-top:16px}
+ .stats{grid-template-columns:1fr 1fr}
+ .foot{display:none}
+ #prev,#next,#hud,#navhint{display:none}
+ .cover h1{font-size:34px}.cover .cen{font-size:14px}
+ .divider h1{font-size:30px}
+ .qwrap h1{font-size:28px}
+ #tocPanel{min-width:200px}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 封面 -->
+<section class="slide cover active" style="background-image:linear-gradient(100deg,rgba(18,13,9,.96) 0%,rgba(18,13,9,.86) 42%,rgba(18,13,9,.30) 100%),url(assets/s01_01.jpg)">
+ <div class="brand">SUPERRIORMED · 线上课程</div>
+ <h1>体重、外在形象管理</h1>
+ <div class="cen">WEIGHT &amp; APPEARANCE MANAGEMENT</div>
+ <div class="cta">荷尔蒙 · 生物芯片 · 体脂与肌线条 · 多肽年轻化 —— 由内而外的完整年轻化路径</div>
+ <div class="meta">主讲:张楚乔<br>免疫调控与抗衰医学中心<br>2025.12.27</div>
+</section>
+
+<!-- 02 品牌初衷 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">BRAND ORIGIN · 品牌初衷</div>
+  <h1 class="t">致力于为所有医疗病症寻找<em>源头</em></h1>
+  <div class="sub en">TO REVEAL THE ROOT OF EVERY CAUSE</div>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="col">
+    <div class="card">
+     <h4>体重与外形,同样是「表象」</h4>
+     <ul class="bullets">
+      <li>身材走形、面色憔悴、容颜回落——这些外在变化,各有其<b>内在的系统性原因</b>。</li>
+      <li>本课程回到<b>激素与代谢的源头</b>,重新理解体重与外在形象的改变逻辑。</li>
+     </ul>
+    </div>
+    <div class="strip">不先对抗表象,先读懂源头。</div>
+   </div>
+   <div class="imgcard dark"><img src="assets/s02_01.jpg" alt="医疗全息投影"><div class="cap">用工程般的精确,透视每一项指标背后的原因</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 哲学 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">OUR PHILOSOPHY</div>
+  <h1 class="t">前瞻的、专属的、卓越的<em>「生命管理艺术」</em></h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="col">
+    <div class="card hl">
+     <h4>与公立体系完全不同的哲学</h4>
+     <div style="font-family:'Songti SC',serif;font-size:19px;line-height:1.8;color:#F7F1E4;margin-top:4px">「 工匠精神,精益求精。 」</div>
+    </div>
+    <div class="logos">
+     <img src="assets/s03_03.png" alt="SuperiorMed 循上·鹏瑞利医院">
+     <img src="assets/s03_04.png" alt="FOREVER YOUNG 永远年轻医疗体">
+    </div>
+    <div class="strip">把每一位客人的身体,当作一件需要长期打磨的作品。</div>
+   </div>
+   <div class="imgcard dark"><img src="assets/s03_01.jpg" alt="科研人员与显微镜"><div class="cap">以研究的姿态对待每一次诊疗</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 04 王尔德 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">LITERATURE · 奥斯卡·王尔德《道林·格雷的画像》</div>
+  <h1 class="t">人类对青春的执念,从未改变</h1>
+ </div>
+ <div class="body">
+  <div class="g55">
+   <div class="imgcard dark"><img src="assets/s04_02.jpg" alt="1945 电影《道林·格雷的画像》剧照"><div class="cap">1945 电影剧照 · 当我老去,这幅画将永葆青春</div></div>
+   <div class="imgcard"><img src="assets/s04_03.jpg" alt="王尔德金句"><div class="cap">不要虚掷你的黄金时代</div></div>
+  </div>
+  <div class="strip quote">「 青春永驻,是我永远的追求。」—— <span class="en">"Eternal youth, my eternal pursuit."</span></div>
+ </div>
+</section>
+
+<!-- 05 装置艺术 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">CONTEMPORARY ART · 徐敏静 Min Jeong Seo</div>
+  <h1 class="t">《To Live On》——保鲜与死亡</h1>
+ </div>
+ <div class="body">
+  <div class="grid3">
+   <div class="imgcard"><img src="assets/s05_03.jpg" alt="输液袋玫瑰之一"><div class="cap">封入注水袋的红玫瑰</div></div>
+   <div class="imgcard"><img src="assets/s05_04.jpg" alt="展览现场"><div class="cap">展览现场 · 干枯的花枝</div></div>
+   <div class="imgcard"><img src="assets/s05_05.jpg" alt="输液袋玫瑰之二"><div class="cap">靠"输液"维持活力的花</div></div>
+  </div>
+  <div class="strip quote">输液袋中的营养液使玫瑰保持活力;若把袋子去掉,花朵就会像茎一样枯萎。</div>
+ </div>
+</section>
+
+<!-- 06 寓意 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">THE METAPHOR</div>
+  <h1 class="t">当玫瑰失去那只<em>「输液袋」</em></h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/s05_03.jpg" alt="输液袋玫瑰特写"><div class="cap">保鲜,是一种持续的供给,而非一次性的许诺</div></div>
+   <div class="col">
+    <div class="card">
+     <h4>作品在说什么</h4>
+     <ul class="bullets">
+      <li>这是一个关于<b>衰老、死亡与生命延续</b>的存在主义追问。</li>
+      <li>艺术家以输液袋<b>象征医学的进步与衰老的延缓</b>——激发观众对生命质量、死亡的必然性,以及人类对青春之执念的思考。</li>
+     </ul>
+    </div>
+    <div class="strip">抗衰医学所做的,正是持续不断地——<b>续上那只"输液袋"</b>。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 全屏金句 -->
+<section class="slide qslide" style="background-image:linear-gradient(rgba(15,11,8,.42),rgba(15,11,8,.42)),url(assets/s07_01.jpg)">
+ <div class="qwrap">
+  <div class="kicker">THE PROMISE · 我们的愿景</div>
+  <h1>在 25 岁的身体里,<br>享受 120 年的生命</h1>
+  <div class="qen">LIVE A 120-YEAR LIFE IN A 25-YEAR-OLD BODY</div>
+ </div>
+</section>
+
+<!-- 08 衰老可管理 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">EVIDENCE · 《Nature》2019</div>
+  <h1 class="t">衰老:一种<em>「可管理」</em>的状态</h1>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="imgcard"><img src="assets/s08_02.jpg" alt="Nature 2019 衰老研究综述"><div class="cap">Campisi J, et al. <i>Nature</i> 2019 —— 从衰老研究到健康衰老的治疗</div></div>
+   <div class="col">
+    <div class="card hl">
+     <h4>科学界的共识正在改写</h4>
+     <div style="font-family:'Songti SC',serif;font-size:19px;line-height:1.85;color:#F7F1E4">科学家提出——"衰老不是必然,而是一种<b style="color:#E6BC7A">可管理、可干预、甚至可逆转</b>的状态。"</div>
+    </div>
+    <div class="strip">衰老可以被当作一种"过程"来经营——这正是本课程的起点。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 09 第一章分隔 -->
+<section class="slide divider" style="background-image:linear-gradient(rgba(14,10,7,.82),rgba(14,10,7,.82)),url(assets/s09_02.jpg)">
+ <div class="chp">CHAPTER 01 · 第一章</div>
+ <h1>荷尔蒙:细胞的通讯</h1>
+ <div class="den">HORMONES: CELL COMMUNICATION</div>
+ <div class="note">全人体范围内,目前已鉴定 <b>162 种荷尔蒙</b>——它们是细胞之间唯一的"语言系统"。</div>
+</section>
+
+<!-- 10 Science 2026 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">《SCIENCE》2026 · HUMAN HORMONE CELL ATLAS</div>
+  <h1 class="t">一张「激素-受体」全景地图</h1>
+ </div>
+ <div class="body">
+  <div class="stats g3">
+   <div class="statcell"><b>47</b><span>种人类组织</span></div>
+   <div class="statcell"><b>1400<i>万</i></b><span>个单细胞解析</span></div>
+   <div class="statcell"><b>162</b><span>对激素和受体基因</span></div>
+  </div>
+  <div class="imgcard dark" style="flex:1;min-height:0"><img src="assets/s10_03.jpg" alt="Human Hormone Cell Atlas 信息图"><div class="cap">单细胞分辨率下的人类激素细胞图谱</div></div>
+  <div class="strip quote">「皮肤、血管、骨骼,均覆盖性激素受体。」—— <span class="en">《Science》2026</span></div>
+ </div>
+</section>
+
+<!-- 11 性荷尔蒙 -->
+<section class="slide" style="background-image:linear-gradient(rgba(18,13,9,.9),rgba(18,13,9,.94)),url(assets/s11_01.jpg);background-size:cover;background-position:center">
+ <div class="head">
+  <div class="kicker">SEX HORMONES</div>
+  <h1 class="t">性荷尔蒙:<em>青春之源</em></h1>
+  <div class="sub en">SEX HORMONES: THE FOUNTAIN OF YOUTH</div>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="col">
+    <div class="card hl"><h4>男性 <small>MALE</small></h4><ul class="bullets"><li><b>睾酮</b>——肌肉、骨密度、精力与欲望的核心驱动。</li></ul></div>
+    <div class="card hl"><h4>女性 <small>FEMALE</small></h4><ul class="bullets"><li><b>雌二醇、孕激素</b>——皮肤、体脂分布、月经与情绪的节律核心。</li></ul></div>
+    <div class="strip">青春的"源代码",写在激素的信号里。</div>
+   </div>
+   <div class="imgcard"><img src="assets/s12_05.png" alt="HPG 轴示意图"><div class="cap">下丘脑-垂体-性腺轴(HPG Axis)——激素自上而下的指挥链</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 断崖衰老 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">CLIFF AGING · 断崖衰老</div>
+  <h1 class="t">女性荷尔蒙<em>急衰退</em>,风险更高</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s12_08.jpg" alt="围绝经期激素曲线"><div class="cap">围绝经期各阶段:雌激素、孕激素、睾酮、FSH 的曲线变化</div></div>
+   <div class="imgcard"><img src="assets/s13_10.jpg" alt="六个月激素模式变化"><div class="cap">不同阶段 6 个月内的激素水平模式变化</div></div>
+  </div>
+  <div class="strip">早衰并非从月经周期延长开始,而是<b>早有预兆</b>……</div>
+ </div>
+</section>
+
+<!-- 13 颠覆认知 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">认知颠覆</div>
+  <h1 class="t">自律、养生、吃贵——但还在<em>「面色憔悴」</em>?</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s14_14.jpg" alt="燕窝"><div class="cap"><b>金丝燕窝</b> · 补充唾液酸(N-乙酰神经氨酸,"燕窝酸"),传统滋补佳品</div></div>
+   <div class="imgcard"><img src="assets/s14_15.jpg" alt="普拉提"><div class="cap"><b>普拉提</b> · 结合力量与康复,有益于形体塑造与受损肌肉组织恢复</div></div>
+  </div>
+  <div class="strip">每天补品、健身不断,体重却超标——看似"精致自律",但<b>肤色暗黄、苹果肌下垂、脱发、疲惫、失眠、抑郁</b>。</div>
+ </div>
+</section>
+
+<!-- 14 医美困局 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">AESTHETIC MEDICINE · 医美困局</div>
+  <h1 class="t">热玛吉、水光针,总觉得<em>「留不住效果」</em>?</h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="col">
+    <div class="card">
+     <h4>表面维修,解决不了内在的塌陷</h4>
+     <ul class="bullets">
+      <li>每年花十几万、几十万做医美——热玛吉、水光针轮番上阵。</li>
+      <li>皮肤表面亮了、貌似紧致了,<b>但过一个月又打回原形</b>。</li>
+      <li>设备刺激的是胶原,而胶原的产能,由<b>激素与营养底物</b>决定。</li>
+     </ul>
+    </div>
+    <div class="strip">留住医美效果的前提,是先把"内在地基"补回来。</div>
+   </div>
+   <div class="imgcard"><img src="assets/s16_11.jpg" alt="面部护理"><div class="cap">表面抗衰做得再多,也架不住内在的流失</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 激素失衡预兆 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">SIGNS OF IMBALANCE · 预警信号</div>
+  <h1 class="t">激素失衡的预兆,出现在你身上了么?</h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="col">
+    <div class="card" style="flex:1">
+     <h4>11 个常见信号</h4>
+     <div class="chips">
+      <span class="chip">头痛</span><span class="chip">情绪波动</span><span class="chip">脑雾</span><span class="chip hot">潮热</span><span class="chip">肌肉僵硬</span><span class="chip">精神疲惫</span><span class="chip hot">失眠</span><span class="chip">脱发</span><span class="chip">偶尔爆痘</span><span class="chip">色斑暗沉</span><span class="chip">性欲低下</span>
+     </div>
+    </div>
+    <div class="strip">多个信号长期并存时,值得做一次<b>系统的激素水平评估</b>。</div>
+   </div>
+   <div class="imgcard"><img src="assets/s18_10.jpg" alt="激素失衡症状信息图"><div class="cap">激素失衡可能同时表现在头脑、情绪、骨骼与皮肤</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 6.2倍 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">6.2 × CLIFF</div>
+  <h1 class="t">绝经期:以 <em>6.2 倍</em>速度进入断崖式衰老</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard dark"><img src="assets/s19_02.jpg" alt="青年与晚年对比"><div class="cap">曾经 vs 之后——荷尔蒙衰退,胶原蛋白随之流失</div></div>
+   <div class="imgcard"><img src="assets/s19_03.png" alt="2005 vs 2024"><div class="cap">2005 vs 2024 · 同一人的二十年</div></div>
+  </div>
+  <div class="strip">断崖不是一夜之间到来的——它是<b>可以被提前看见、提前干预</b>的。</div>
+ </div>
+</section>
+
+<!-- 17 骨流失 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">BONE LOSS · 骨流失</div>
+  <h1 class="t">不同年龄的衰老,带来<em>骨流失</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s20_02.jpg" alt="面部骨质流失"><div class="cap">25+ / 35+ / 45+ · 面部皮肤-肌肉-骨骼三层分解</div></div>
+   <div class="imgcard dark"><img src="assets/s20_03.jpg" alt="骨骼影像与骨小梁结构"><div class="cap">骨骼影像:骨小梁结构随年龄的稀疏化</div></div>
+  </div>
+  <div class="strip">面部之"塌",一半来自骨——而骨骼,同样遍布<b>性激素受体</b>。</div>
+ </div>
+</section>
+
+<!-- 18 代谢减慢 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">METABOLISM · 代谢减慢</div>
+  <h1 class="t">肥胖、臃肿与水肿——<em>瘦,也会高血脂</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard dark"><img src="assets/s21_02.jpg" alt="MRI 全身扫描对比"><div class="cap">MRI 全身扫描:108kg vs 51kg · 脂肪对器官的包裹</div></div>
+   <div class="imgcard"><img src="assets/s21_06.jpg" alt="脂蛋白与血脂"><div class="cap">血脂与脂蛋白:体重轻,不代表代谢健康</div></div>
+  </div>
+  <div class="strip">女性因相关激素不足导致<b>代谢减慢</b>,进而出现肥胖、臃肿及水肿——体重问题,常常先是激素问题。</div>
+ </div>
+</section>
+
+<!-- 19 围绝经期 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PERIMENOPAUSE · 围绝经期</div>
+  <h1 class="t">她的痛苦,不该被当作<em>「矫情」</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s22_02.jpg" alt="TIME:痛苦不应成为女性生活的常态"><div class="cap">TIME · By Dr. Sharon Malone</div></div>
+   <div class="imgcard"><img src="assets/s23_04.png" alt="围绝经期症状管理"><div class="cap">围绝经期症状:可以被管理,而不是被忍受</div></div>
+  </div>
+  <div class="strip quote">「 痛苦,不应成为女性生活的常态。」—— <span class="en">"Suffering shouldn't be a normal part of womanhood."</span></div>
+ </div>
+</section>
+
+<!-- 20 第二章分隔 -->
+<section class="slide divider" style="background-image:linear-gradient(rgba(10,8,6,.8),rgba(10,8,6,.8)),url(assets/s24_04.jpg)">
+ <div class="chp">CHAPTER 02 · 第二章</div>
+ <h1>生物同源荷尔蒙:生物芯片</h1>
+ <div class="den">BIOIDENTICAL HORMONES: THE BIOLOGICAL CHIP</div>
+ <div class="note">
+  <b>女性荷尔蒙芯片</b>:芯片植入(可维持 6–9 个月,视缺乏情况而定);口服/栓剂辅助(视想要月经与否,个性化调整)。<br>
+  <b>男性荷尔蒙芯片</b>:芯片植入(剂量可控,个性化调整);维持时间约 3 个月(视缺乏情况而定)。
+ </div>
+</section>
+
+<!-- 21 芭提雅 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PATTAYA · 芭提雅</div>
+  <h1 class="t">狄俄尼索斯的<em>纵情欢愉</em></h1>
+  <div class="sub en">PATTAYA: THE UNSTRAINED REVELRY OF DIONYSUS</div>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="imgcard dark"><img src="assets/s25_02.jpg" alt="狄俄尼索斯雕像"><div class="cap">酒神狄俄尼索斯 · 欢愉与生命力的古老象征</div></div>
+   <div class="col">
+    <div class="card hl"><h4>芭提雅 <small>PATTAYA</small></h4><ul class="bullets sm"><li>芯片植入,可维持 <b>3 个月</b>(视缺乏情况而定)。</li></ul></div>
+    <div class="card hl"><h4>小芭提雅 <small>PETIT PATTAYA</small></h4><ul class="bullets sm"><li>芯片植入,可维持 <b>1 个月</b>(视缺乏情况而定)。</li></ul></div>
+    <div class="strip">两种规格,按需求与缺乏程度灵活选择。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 22 睾酮 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">TESTOSTERONE · 睾酮</div>
+  <h1 class="t">睾酮:<em>赢家激素</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard dark"><img src="assets/s26_06.jpg" alt="水下奔马"><div class="cap">破水而出的力量感——睾酮的意象</div></div>
+   <div class="imgcard dark"><img src="assets/s26_09.jpg" alt="睾酮替代治疗"><div class="cap">Testosterone Replacement Therapy · 男性需要知道的</div></div>
+  </div>
+  <div class="strip">塑造<b>肌肉、下颌线、竞争意志</b>;放大专注性、攻击性和冒险精神——带来"赢家效应"。</div>
+ </div>
+</section>
+
+<!-- 23 植入 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PROCEDURE · 植入</div>
+  <h1 class="t">皮下缓释:植入式<em>「生物芯片」</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s28_07.jpg" alt="芯片植入示意图"><div class="cap">套管针将激素颗粒植入皮下脂肪层 · Pellet Insertion</div></div>
+   <div class="imgcard"><img src="assets/s28_11.jpg" alt="诊疗场景"><div class="cap">Bioidentical Pellets · 诊疗实景</div></div>
+  </div>
+  <div class="strip">女性与男性可<b>同时补充</b>——紧致抗衰、提升新陈代谢、肌肉含量、精力欲望……</div>
+ </div>
+</section>
+
+<!-- 24 激素检测 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">HORMONE TESTING · 检测</div>
+  <h1 class="t">好奇的话,测一下自己的<em>「激素水平」</em></h1>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="imgcard"><img src="assets/s29_06.jpg" alt="激素检测试管"><div class="cap">全套性激素检测 · 血样采集</div></div>
+   <div class="col">
+    <div class="imgcard" style="flex:1;min-height:0"><img src="assets/s29_07.png" alt="SHBG 检测"><div class="cap">激素结合球蛋白(SHBG)检测</div></div>
+   </div>
+  </div>
+  <div class="strip">不止提供全套性激素检测,更可完善<b>「激素前体」「激素代谢产物分型」「激素结合球蛋白」</b>等全套医学分析。💎</div>
+ </div>
+</section>
+
+<!-- 25 对比外院 -->
+<section class="slide" style="background-image:linear-gradient(rgba(18,13,10,.93),rgba(18,13,10,.95)),url(assets/s30_02.jpg);background-size:cover;background-position:center">
+ <div class="head">
+  <div class="kicker">COMPARISON · 对比外院</div>
+  <h1 class="t">口服与涂抹的<em>先天局限</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="card">
+    <h4>外院 · 口服补充 <small>首过效应</small></h4>
+    <ul class="bullets sm">
+     <li>药物经胃肠道吸收后,通过门静脉进入肝脏,经历<b>"首过效应"</b>:</li>
+     <li><b>血栓风险升高</b>:肝脏代谢激活凝血因子,显著增加静脉血栓;</li>
+     <li><b>心血管负担</b>:干扰脂质代谢(降低 HDL、升高 LDL);</li>
+     <li><b>诱发肝酶升高</b>(罕见肝损伤);</li>
+     <li><b>刺激肝脏合成 SHBG</b> 等,降低游离激素活性。</li>
+    </ul>
+   </div>
+   <div class="col">
+    <div class="card">
+     <h4>外院 · 涂抹外用</h4>
+     <ul class="bullets sm">
+      <li>吸收稳定性差(受环境温度影响);</li>
+      <li>增加他人接触激素的风险。</li>
+     </ul>
+    </div>
+    <div class="card clin">
+     <h4>我院 · 植入缓释</h4>
+     <ul class="bullets sm">
+      <li>皮下直接吸收,<b>绕开肝脏"首过效应"</b>;</li>
+      <li>剂量稳定,按缺乏情况个性化调整。</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 26 甲状腺 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">THYROID · 甲状腺</div>
+  <h1 class="t">甲状腺素:<em>新陈代谢</em>——甲亢与甲减,一体两面</h1>
+  <div class="sub en">THYROID HORMONE: METABOLISM</div>
+ </div>
+ <div class="body">
+  <div class="grid3">
+   <div class="imgcard"><img src="assets/s31_03.jpg" alt="HPT 轴"><div class="cap">下丘脑-垂体-甲状腺轴(HPT Axis)</div></div>
+   <div class="imgcard"><img src="assets/s31_05.jpg" alt="甲状旁腺示意"><div class="cap">甲状腺与甲状旁腺</div></div>
+   <div class="col">
+    <div class="card hl"><h4>甲亢</h4><ul class="bullets sm"><li>"大脖子"、眼球突出</li><li>月经少、怕热多汗</li><li>心跳加快</li></ul></div>
+    <div class="card hl"><h4>甲减</h4><ul class="bullets sm"><li>肥胖、情绪低迷</li><li>反应迟钝、健忘、经常便秘</li><li>怕冷、脱发</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 27 肾上腺 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">ADRENALINE · 肾上腺</div>
+  <h1 class="t">肾上腺素:<em>压力、炎症与战逃反应</em></h1>
+  <div class="sub en">ADRENALINE: PRESSURE · INFLAMMATION · FIGHT OR FLIGHT</div>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s32_03.jpg" alt="战斗或逃跑"><div class="cap">战斗或逃跑——刻在基因里的应激程序</div></div>
+   <div class="imgcard"><img src="assets/s32_04.jpg" alt="皮质醇昼夜节律"><div class="cap">皮质醇 24 小时节律:清晨峰值,深夜低谷</div></div>
+  </div>
+  <div class="strip">长期慢性压力,让"战逃反应"变成常态——<b>炎症与疲惫</b>随之而来。</div>
+ </div>
+</section>
+
+<!-- 28 皮质醇面容 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">CORTISOL FACE · 皮质醇失控面容</div>
+  <h1 class="t">皮质醇优势:<em>压力写在脸上</em></h1>
+  <div class="sub en">HYPERCORTISOLISM: CORTISOL FACE</div>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/s33_04.png" alt="皮质醇面容科普卡"><div class="cap">皮质醇高,真的会写在脸上</div></div>
+   <div class="col">
+    <div class="card">
+     <h4>皮质醇优势的典型表现</h4>
+     <ul class="bullets">
+      <li><b>油脂分泌旺盛</b>,肤色暗沉;</li>
+      <li><b>眼睑浮肿</b>、黑眼圈加深;</li>
+      <li><b>苹果肌下垂</b>,法令纹加深。</li>
+     </ul>
+    </div>
+    <div class="strip">管理面容衰老,先管理<b>皮质醇的节律</b>。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 29 甲状腺肾上腺支持 -->
+<section class="slide" style="background-image:linear-gradient(rgba(15,11,8,.9),rgba(15,11,8,.94)),url(assets/s24_04.jpg);background-size:cover;background-position:center">
+ <div class="head">
+  <div class="kicker">SUPPORT PROTOCOL · 支持方案</div>
+  <h1 class="t">甲状腺、肾上腺支持:<em>从源头支持</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="card clin">
+    <h4>甲状腺支持 <small>口服补充</small></h4>
+    <ul class="bullets sm">
+     <li>选用 <b>T3 制剂</b>——与市面上的 T4 补充剂不同;</li>
+     <li>无需经过肝、肾、脑、肌肉等外周组织中<b>脱碘酶的催化转化</b>;</li>
+     <li>为机体减轻转化压力。</li>
+    </ul>
+   </div>
+   <div class="card clin">
+    <h4>肾上腺支持 <small>口服补充</small></h4>
+    <ul class="bullets sm">
+     <li>萃取<b>植物来源</b>的制剂;</li>
+     <li>调节皮质醇的<b>正常节律</b>——让压力回归昼夜的秩序。</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 30 第三章分隔 -->
+<section class="slide divider" style="background-image:linear-gradient(rgba(14,10,7,.8),rgba(14,10,7,.8)),url(assets/s36_02.jpg)">
+ <div class="chp">CHAPTER 03 · 第三章</div>
+ <h1>魔鬼身材:艳惊四座的魅影</h1>
+ <div class="den">DEVIL FIGURE: THE STUNNING SILHOUETTE</div>
+ <div class="note">身材管理的「双维度」:<b>PART 1 体脂</b> × <b>PART 2 肌线条</b></div>
+</section>
+
+<!-- 31 体脂三路径 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PART 1 · 体脂</div>
+  <h1 class="t">三条路径,<em>多位点切入、补好祛坏</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid3">
+   <div class="card hl">
+    <h4>体脂针 <small>GLP-1/GIP 双受体激动剂</small></h4>
+    <ul class="bullets sm">
+     <li><b>无痛减脂</b>、抑制食欲、改善糖代谢;</li>
+     <li>改善胰岛素抵抗,HbA1c 下降 <b>2.0%~2.5%</b>;</li>
+     <li>降低腹腔内脂肪、肝脏脂肪含量(改善非酒精性脂肪肝)。</li>
+    </ul>
+   </div>
+   <div class="card hl">
+    <h4>胃减容 <small>神经肌肉阻滞剂</small></h4>
+    <ul class="bullets sm">
+     <li><b>减重</b>;</li>
+     <li>抑制胃平滑肌收缩、减少食量,间接改善代谢——实现两口就撑的"小鸟胃";</li>
+     <li>效果维持 <b>3–6 个月</b>,可重复注射。</li>
+    </ul>
+   </div>
+   <div class="card hl">
+    <h4>营养素 <small>处方级制剂</small></h4>
+    <ul class="bullets sm">
+     <li><b>多代谢支持、抑制食欲</b>的处方级制剂;</li>
+     <li>有效性与安全性;</li>
+     <li>个性化定制搭配,根据反馈调整。</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 32 体脂针效果 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">RESULT · 体脂针真实效果</div>
+  <h1 class="t">5 个月,<em>94.2%</em> 的减重来自脂肪</h1>
+ </div>
+ <div class="body">
+  <div class="stats">
+   <div class="statcell"><b>−10.3<i>KG</i></b><span>体重</span></div>
+   <div class="statcell"><b>−9.7<i>KG</i></b><span>体脂(治疗前全部体脂的 31.2%)</span></div>
+   <div class="statcell"><b>−0.6<i>KG</i></b><span>肌肉(几乎完整保留)</span></div>
+   <div class="statcell"><b>94.2<i>%</i></b><span>减重中脂肪占比</span></div>
+  </div>
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s39_07.jpg" alt="InBody 治疗前(已脱敏)"><div class="cap">InBody 体成分分析 · 治疗前</div></div>
+   <div class="imgcard"><img src="assets/s39_08.jpg" alt="InBody 5个月后(已脱敏)"><div class="cap">InBody 体成分分析 · 5 个月后</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 33 PART2 肌线条 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PART 2 · 肌线条</div>
+  <h1 class="t">肌少症:专业、快速、无痛——<em>「极致建模」感</em></h1>
+ </div>
+ <div class="body">
+  <div class="imgcard dark" style="flex:1;min-height:0"><img src="assets/s40_01.png" alt="内衣秀T台"><div class="cap">高级时装的身体语言:线条,是训练与医学共同雕刻的结果</div></div>
+  <div class="strip">减脂解决"多余",<b>肌线条</b>定义"轮廓"——身材管理的另一半。</div>
+ </div>
+</section>
+
+<!-- 34 肌少症干预 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">SARCOPENIA INTERVENTION · 肌少症干预</div>
+  <h1 class="t">Testosterone × 3 + 口服制剂:<em>25 天</em>的增肌减脂</h1>
+ </div>
+ <div class="body">
+  <div class="stats">
+   <div class="statcell"><b>−1.4<i>KG</i></b><span>体重</span></div>
+   <div class="statcell"><b>+0.9<i>KG</i></b><span>骨骼肌</span></div>
+   <div class="statcell"><b>−2.7<i>KG</i></b><span>体脂</span></div>
+   <div class="statcell"><b>25<i>天</i></b><span>9.18 → 10.14</span></div>
+  </div>
+  <div class="g64">
+   <div class="imgcard"><img src="assets/s41_09.png" alt="InBody 干预前后对比(已脱敏)"><div class="cap">InBody 评分 84 · 干预前后对比</div></div>
+   <div class="col">
+    <div class="strip" style="flex:none">体重下降、骨骼肌上升、体脂下降——<b>增肌与减脂同时发生</b>,这正是激素优化 + 营养支持的意义。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 35 肌少症方案 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PROTOCOL · 方案构成</div>
+  <h1 class="t">芯片 × 3 + 营养素:<em>双轨并行</em></h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="col">
+    <div class="card hl">
+     <h4>1 · TESTOSTERONE 生物芯片 × 3</h4>
+     <ul class="bullets sm">
+      <li>补充体内缺乏的荷尔蒙;</li>
+      <li>改善能量转化效率,<b>提升肌肉而非储脂</b>。</li>
+     </ul>
+    </div>
+    <div class="card hl">
+     <h4>2 · 肌少症营养素(口服制剂)</h4>
+     <ul class="bullets sm">
+      <li>有效性与安全性;</li>
+      <li>个性化定制搭配,根据反馈调整;</li>
+      <li>有多种,根据套餐种类和客户需求选择。</li>
+     </ul>
+    </div>
+   </div>
+   <div class="imgcard"><img src="assets/s42_10.jpg" alt="干预课程与周期"><div class="cap">增肌减脂 4周 / 维秘塑形 12周 / 爆热燃脂 12周 / 男模蜕变 12周 / 代谢引擎 12周</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 36 第四章分隔 -->
+<section class="slide divider" style="background-image:linear-gradient(rgba(10,8,6,.78),rgba(10,8,6,.78)),url(assets/s44_02.jpg)">
+ <div class="chp">CHAPTER 04 · 第四章</div>
+ <h1>外在形象:自体与基因级年轻化</h1>
+ <div class="den">PRP · PEPTIDES · GENE-LEVEL REJUVENATION</div>
+ <div class="note">头皮 PRP 生发 · 迪拜皇室多肽 · 线粒体衍生肽——从"补充激素"到"指令细胞"。</div>
+</section>
+
+<!-- 37 头皮PRP -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">SCALP PRP · 头皮生发</div>
+  <h1 class="t">源自自体、精粹回输:<em>生长因子</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/s43_03.jpg" alt="PRP 六步流程"><div class="cap">采血 → 抗凝 → 离心 → 分层 → 提取 → 回输</div></div>
+   <div class="imgcard"><img src="assets/s43_04.png" alt="PRP 制备"><div class="cap">两次离心,提取高浓度血小板血浆</div></div>
+  </div>
+  <div class="strip">PRP 通过离心<b>自体静脉血</b>获得高浓度血小板,持续释放 <b>PDGF、TGF-β、VEGF</b> 等生长因子——促进组织再生;对<b>毛发再生</b>,是目前最有效的刺激自身毛发生长的治疗手段。</div>
+</section>
+
+<!-- 38 迪拜皇室多肽 -->
+<section class="slide qslide" style="background-image:linear-gradient(rgba(10,8,6,.55),rgba(10,8,6,.55)),url(assets/s44_02.jpg)">
+ <div class="qwrap">
+  <div class="kicker">CHAPTER 04 · GENE MODIFICATION</div>
+  <h1>迪拜皇室多肽:基因修饰</h1>
+  <div class="qen">DUBAI ROYAL PEPTIDES: GENE MODIFICATION</div>
+ </div>
+</section>
+
+<!-- 39 线粒体衍生肽 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">MITOCHONDRIAL PEPTIDES · 枢纽总控</div>
+  <h1 class="t">线粒体衍生肽:<em>细胞能量的总开关</em></h1>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="imgcard dark"><img src="assets/s45_05.jpg" alt="荧光染色体"><div class="cap">多色荧光核型分析 · 细胞层面的指令语言</div></div>
+   <div class="col">
+    <div class="card clin">
+     <h4>提升胰岛素敏感性</h4>
+     <ul class="bullets sm">
+      <li>激活 <b>AMPK 通路</b>,促进葡萄糖摄取;</li>
+      <li>抑制肝脏糖异生,改善胰岛素抵抗。</li>
+     </ul>
+    </div>
+    <div class="card clin">
+     <h4>促进脂肪分解</h4>
+     <ul class="bullets sm">
+      <li>增强脂肪酸氧化;</li>
+      <li>促进<b>白色脂肪棕色化</b>,降低肥胖和 2 型糖尿病风险。</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 40 旋转木马 -->
+<section class="slide qslide" style="background-image:linear-gradient(rgba(12,9,7,.5),rgba(12,9,7,.5)),url(assets/s46_02.jpg)">
+ <div class="qwrap">
+  <div class="kicker">EPILOGUE · 结语</div>
+  <h1>像旋转木马一样,<br>倒流时光</h1>
+  <div class="qen">REVERSING AGE LIKE A CAROUSEL</div>
+ </div>
+</section>
+
+<!-- 41 120年 -->
+<section class="slide qslide" style="background-image:linear-gradient(rgba(15,11,8,.45),rgba(15,11,8,.45)),url(assets/s47_02.jpg)">
+ <div class="qwrap">
+  <h1>在 25 岁的身体里,<br>享受 120 年的生命</h1>
+  <div class="qen">LIVE A 120-YEAR LIFE IN A 25-YEAR-OLD BODY</div>
+ </div>
+</section>
+
+<!-- 42 尾页 -->
+<section class="slide cover" style="background-image:linear-gradient(rgba(16,12,9,.9),rgba(16,12,9,.9)),url(assets/s48_01.jpg)">
+ <div class="brand">SUPERRIORMED · 循上·鹏瑞利医院</div>
+ <h1 style="font-size:40px">先端医疗助力<br>健康活力 120 岁</h1>
+ <div class="meta">
+  全生命周期专享私人医生<br>
+  跨时空链接全球权威专家<br>
+  无障碍同步国际尖端技术
+ </div>
+ <div class="cta" style="margin-top:26px;font-size:13px;color:#B5A68F;letter-spacing:.1em">体重、外在形象管理 · 主讲 张楚乔 · 2025.12.27</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="hud"><b id="hudCur">1</b> / <span id="hudTot"></span></div>
+<div id="navhint">← → 翻页 · 点击图片放大</div>
+<div id="toc"><button id="tocBtn">目录</button><div id="tocPanel"></div></div>
+<button id="prev">‹</button><button id="next">›</button>
+<div id="lb"><img id="lbimg" src="" alt=""><div class="lbcap" id="lbcap"></div></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+document.getElementById('hudTot').textContent=slides.length;
+function go(n){
+ if(n<0||n>=slides.length)return;
+ slides[cur].classList.remove('active');
+ cur=n;
+ slides[cur].classList.add('active');
+ document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+ document.getElementById('hudCur').textContent=cur+1;
+ if(!matchMedia('(max-width:760px)').matches)window.scrollTo(0,0);
+ else slides[cur].scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+ if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1);
+});
+function fit(){
+ if(matchMedia('(max-width:760px)').matches)return;
+ const s=Math.min(innerWidth/1280,innerHeight/720)*0.97;
+ document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);fit();
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.imgcard img');
+ if(img){lbimg.src=img.src;lbcap.textContent=img.closest('.imgcard').querySelector('.cap')?.textContent||img.alt;lb.classList.add('on');return}
+ if(e.target.closest('#lb'))lb.classList.remove('on');
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const tocPanel=document.getElementById('tocPanel');
+document.getElementById('tocBtn').onclick=e=>{e.stopPropagation();tocPanel.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!e.target.closest('#toc'))tocPanel.classList.remove('open')});
+slides.forEach((s,i)=>{
+ const k=s.querySelector('.kicker,.chp,.brand');
+ const h=s.querySelector('h1');
+ let label=(k?k.textContent.trim()+' · ':'')+(h?h.textContent.slice(0,20):'封面');
+ const a=document.createElement('a');
+ a.href='javascript:void(0)';
+ a.innerHTML='<b>'+(i+1)+'</b>'+label.replace(/<[^>]*>/g,'');
+ a.onclick=()=>{go(i);tocPanel.classList.remove('open')};
+ tocPanel.appendChild(a);
+});
+const hm=location.hash.match(/^#(\d+)$/);
+go(hm?(Math.min(Math.max(+hm[1]-1,0),slides.length-1)):0);
+</script>
+</body>
+</html>
