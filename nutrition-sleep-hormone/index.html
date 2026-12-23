@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何做到 吃好、睡好、活好 · MY G.P CLINICS 线上课程</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#080D16;overflow:hidden;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#EAF0F8;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0}
+#stage{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(1);transform-origin:center}
+.slide{position:absolute;inset:0;padding:44px 56px 70px;background:linear-gradient(150deg,#101A2C 0%,#0C1422 55%,#080D16 100%);opacity:0;pointer-events:none;transition:opacity .35s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto}
+.slide::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D6414C,#8FA8D6 45%,rgba(143,168,214,0) 90%);z-index:5}
+.head{margin-bottom:20px;position:relative;flex:none}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.12em;color:#9FC0F0;border:1px solid rgba(159,192,240,.45);border-radius:999px;padding:3px 12px;margin-bottom:12px;background:rgba(60,95,160,.16)}
+h1.t{font-family:"Songti SC","STSong","SimSun",serif;font-size:30px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+h1.t em{font-style:normal;color:#9FC0F0}
+.sub{margin-top:7px;font-size:15px;color:#8E9BB2}
+.body{position:relative;height:calc(100% - 158px);display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0}
+.g64{display:grid;grid-template-columns:6fr 4fr;gap:18px;flex:1;min-height:0}
+.g46{display:grid;grid-template-columns:4fr 6fr;gap:18px;flex:1;min-height:0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.card{background:#131F35;border:1px solid rgba(159,192,240,.16);border-radius:14px;padding:18px 20px;min-height:0;overflow:hidden}
+.card.hl{background:linear-gradient(160deg,#25203F,#3A2C55 140%);border-color:rgba(159,192,240,.32)}
+.card.red{background:linear-gradient(160deg,#3A1A20,#54242C 140%);border-color:rgba(214,65,76,.35)}
+.card.clin{background:linear-gradient(160deg,#12293B,#1B4257 140%);border-color:rgba(120,190,220,.3)}
+.card h4{font-size:16.5px;color:#FFF;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h4::before{content:"";width:4px;height:16px;border-radius:2px;background:#9FC0F0;flex:none}
+.card.red h4::before{background:#E8757E}
+.card.clin h4::before{background:#7FC4E8}
+.card h4 small{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:12px;color:#7C8BA6;letter-spacing:.08em}
+.bullets{list-style:none;font-size:14.5px;line-height:1.62;color:#D8E2F0}
+.bullets li{padding-left:16px;position:relative;margin-bottom:8px}
+.bullets li::before{content:"▪";position:absolute;left:0;color:#9FC0F0;font-size:12px}
+.bullets li b{color:#fff}
+.bullets.sm{font-size:13.5px;line-height:1.55}
+.bullets.sm li{margin-bottom:6px}
+.strip{flex:none;background:rgba(60,95,160,.14);border:1px solid rgba(159,192,240,.28);border-radius:12px;padding:12px 18px;font-size:14.5px;line-height:1.6;color:#EDF3FA}
+.strip b{color:#9FC0F0}
+.strip.red{background:rgba(84,36,44,.3);border-color:rgba(214,65,76,.4);color:#FAEDED}
+.strip.red b{color:#E8757E}
+.strip.quote{font-family:"Songti SC",serif;text-align:center;font-size:16px;letter-spacing:.04em}
+.imgcard{background:#F2F5FA;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;position:relative;min-height:0}
+.imgcard.dark{background:#060A12}
+.imgcard img{max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in;border-radius:6px}
+.imgcard .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(8,13,22,.92) 55%);color:#EAF0F8;font-size:12px;padding:22px 12px 8px;text-align:center;letter-spacing:.03em}
+.imgcard .cap b{color:#9FC0F0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chip{font-size:14px;color:#E3EDF9;border:1px solid rgba(159,192,240,.4);background:rgba(60,95,160,.12);border-radius:999px;padding:7px 16px;letter-spacing:.06em}
+.chip.hot{color:#14080A;background:linear-gradient(120deg,#E8757E,#D6414C);border-color:transparent;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats.g3{grid-template-columns:repeat(3,1fr)}
+.statcell{background:#131F35;border:1px solid rgba(159,192,240,.22);border-radius:12px;padding:12px 14px;text-align:center}
+.statcell b{display:block;font-family:Georgia,serif;font-size:27px;color:#9FC0F0;line-height:1.15}
+.statcell b i{font-style:normal;font-size:15px}
+.statcell span{display:block;margin-top:4px;font-size:12px;color:#8E9BB2;letter-spacing:.05em}
+.statcell.red b{color:#E8757E}
+.track{position:absolute;top:44px;right:56px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.track div{font-size:12px;color:#566580;letter-spacing:.1em;border:1px solid rgba(159,192,240,.18);border-radius:8px;padding:3px 10px}
+.track div.on{color:#0A0D14;background:#9FC0F0;border-color:transparent;font-weight:600}
+.track div.red.on{color:#fff;background:#D6414C}
+.divider{display:flex;flex-direction:column;justify-content:center;padding:60px;background-size:cover;background-position:center}
+.divider .chp{font-size:14px;letter-spacing:.5em;color:#9FC0F0;margin-bottom:18px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.divider h1{font-family:"Songti SC","STSong",serif;font-size:42px;font-weight:800;line-height:1.3;text-shadow:0 2px 24px rgba(0,0,0,.85)}
+.divider .den{margin-top:12px;font-family:Georgia,serif;font-style:italic;font-size:16px;letter-spacing:.22em;color:#9FC0F0;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.divider .note{margin-top:28px;max-width:780px;background:rgba(10,15,25,.7);border:1px solid rgba(159,192,240,.32);border-radius:12px;padding:14px 20px;font-size:14.5px;line-height:1.75;color:#E6EEF8;backdrop-filter:blur(4px)}
+.divider .note b{color:#9FC0F0}
+.tri{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:36px}
+.tri .c{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#24365C,#111B30);border:1px solid rgba(159,192,240,.4);box-shadow:0 0 0 10px rgba(159,192,240,.06),0 18px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tri .c b{font-family:Georgia,serif;font-size:34px;color:#9FC0F0;line-height:1}
+.tri .c span{font-size:17px;color:#EAF0F8;letter-spacing:.08em}
+.tri .ar{color:#566580;font-size:30px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px;background-size:cover;background-position:center}
+.cover .brand{font-size:13px;letter-spacing:.35em;color:#9FC0F0;margin-bottom:26px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.cover img.logo{max-width:400px;width:44%;filter:drop-shadow(0 16px 60px rgba(0,0,0,.65))}
+.cover h1{margin-top:30px;font-family:"Songti SC","STSong",serif;font-size:38px;font-weight:800;line-height:1.3;text-shadow:0 2px 30px rgba(0,0,0,.85);letter-spacing:.06em}
+.cover .cen{margin-top:14px;font-family:Georgia,serif;font-style:italic;font-size:15px;letter-spacing:.24em;color:#9FC0F0;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.cover .meta{margin-top:30px;background:rgba(10,15,25,.68);border:1px solid rgba(159,192,240,.32);border-radius:999px;padding:10px 26px;font-size:13.5px;color:#E6EEF8;letter-spacing:.12em;backdrop-filter:blur(4px)}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#D6414C,#9FC0F0);width:0%;z-index:60;transition:width .3s ease}
+#hud{position:fixed;right:18px;bottom:14px;z-index:60;font-size:12px;color:#8E9BB2;background:rgba(8,13,22,.85);border:1px solid rgba(159,192,240,.3);border-radius:999px;padding:5px 14px;letter-spacing:.06em;user-select:none}
+#hud b{color:#9FC0F0;font-variant-numeric:tabular-nums}
+#navhint{position:fixed;left:18px;bottom:14px;z-index:60;font-size:11.5px;color:#566580;background:rgba(8,13,22,.85);border:1px solid rgba(159,192,240,.2);border-radius:999px;padding:5px 12px;letter-spacing:.05em}
+#toc{position:fixed;top:14px;right:14px;z-index:70}
+#tocBtn{background:rgba(8,13,22,.9);color:#9FC0F0;border:1px solid rgba(159,192,240,.4);border-radius:999px;font-size:12.5px;letter-spacing:.1em;padding:7px 16px;cursor:pointer}
+#tocPanel{position:absolute;top:44px;right:0;background:rgba(8,13,22,.97);border:1px solid rgba(159,192,240,.35);border-radius:12px;padding:14px;display:none;max-height:70vh;overflow:auto;min-width:250px}
+#tocPanel.open{display:block}
+#tocPanel a{display:block;color:#D8E2F0;text-decoration:none;font-size:13px;line-height:1.5;padding:6px 10px;border-radius:8px}
+#tocPanel a:hover{background:rgba(60,95,160,.35);color:#fff}
+#tocPanel a b{color:#9FC0F0;margin-right:8px;font-variant-numeric:tabular-nums}
+#lb{position:fixed;inset:0;background:rgba(4,7,12,.94);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;cursor:zoom-out;padding:30px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:88vh;border-radius:8px;box-shadow:0 18px 70px rgba(0,0,0,.6)}
+#lb .lbcap{color:#8E9BB2;font-size:13px;letter-spacing:.04em}
+#prev,#next{position:fixed;top:50%;transform:translateY(-50%);z-index:55;background:rgba(8,13,22,.55);border:1px solid rgba(159,192,240,.25);color:#9FC0F0;font-size:22px;width:44px;height:64px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+#prev{left:12px}#next{right:12px}
+#prev:hover,#next:hover{background:rgba(60,95,160,.4)}
+@media (max-width:760px){
+ html,body{overflow:auto;height:auto;background:#080D16}
+ #viewport{position:static}
+ #stage{position:static;width:100%;height:auto;transform:none}
+ .slide{position:relative;opacity:1;pointer-events:auto;height:auto;min-height:100vh;border-radius:0;margin-bottom:10px;padding:34px 22px 56px}
+ .body{height:auto;display:block}
+ .grid2,.g64,.g46,.grid3{display:block}
+ .col{gap:14px}
+ .card{margin-bottom:14px}
+ .imgcard{max-height:78vh;margin-bottom:14px}
+ .strip{margin-top:16px}
+ .stats{grid-template-columns:1fr 1fr}
+ .track{display:none}
+ #prev,#next,#hud,#navhint{display:none}
+ .cover h1{font-size:30px}.cover .cen{font-size:13px}
+ .divider h1{font-size:26px}
+ .tri{flex-direction:column;gap:20px}
+ .tri .c{width:150px;height:150px}
+ .tri .ar{transform:rotate(90deg)}
+ #tocPanel{min-width:200px}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 封面 -->
+<section class="slide cover active" style="background-image:linear-gradient(rgba(6,10,18,.55),rgba(6,10,18,.75)),url(assets/bg_blue.jpg)">
+ <div class="brand">MY G.P CLINICS · 线上课程</div>
+ <img class="logo" src="assets/logo_full.png" alt="MY G.P CLINICS">
+ <h1>如何做到——吃好 · 睡好 · 活好</h1>
+ <div class="cen">NUTRITION · SLEEP · HORMONE</div>
+ <div class="meta">MY G.P CLINICS · 2026.12.20</div>
+</section>
+
+<!-- 02 颠覆认知:吃贵但挨饿 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">认知颠覆 · HIDDEN HUNGER</div>
+  <h1 class="t">颠覆认知——吃饱、吃好、吃贵,但还在<em>「挨饿」</em>?</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/food_swiftlet.jpg" alt="金丝燕窝"><div class="cap"><b>金丝燕窝</b> · 为补充唾液酸(N-乙酰神经氨酸,「燕窝酸」),一直被奉为滋补佳品</div></div>
+   <div class="imgcard"><img src="assets/food_seacucumber.jpg" alt="北海道关东参与布列塔尼蓝龙虾"><div class="cap"><b>北海道·关东参、布列塔尼蓝龙虾</b> 👑 天花板级别,为补充海参粘多糖、优质肌蛋白,高昂价格依然广受追捧</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 03 症状揭示 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">认知颠覆 · HIDDEN HUNGER</div>
+  <h1 class="t">颠覆认知——吃饱、吃好、吃贵,但还在<em>「挨饿」</em>?</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/food_swiftlet.jpg" alt="金丝燕窝"><div class="cap"><b>金丝燕窝</b> · 补充唾液酸(「燕窝酸」)</div></div>
+   <div class="imgcard"><img src="assets/food_seacucumber.jpg" alt="关东参与蓝龙虾"><div class="cap"><b>北海道·关东参、布列塔尼蓝龙虾</b> · 海参粘多糖、优质肌蛋白</div></div>
+  </div>
+  <div class="strip red">每天燕窝海参,体重超标,看似「营养过剩」——但<b>脸色暗黄、脱发、疲惫、容易口腔溃疡</b>。</div>
+ </div>
+</section>
+
+<!-- 04 医美困局 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">AESTHETIC MEDICINE · 表面的困局</div>
+  <h1 class="t">热玛吉、水光针,总觉得<em>「留不住效果」</em>?</h1>
+ </div>
+ <div class="body">
+  <div class="imgcard" style="flex:1"><img src="assets/medspa.jpg" alt="面部护理场景"><div class="cap">表面抗衰做得再多,也架不住<b>内在的流失</b></div></div>
+ </div>
+</section>
+
+<!-- 05 医美:打回原形 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">AESTHETIC MEDICINE · 表面的困局</div>
+  <h1 class="t">热玛吉、水光针,总觉得<em>「留不住效果」</em>?</h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="col">
+    <div class="card">
+     <h4>为什么「打回原形」?</h4>
+     <ul class="bullets">
+      <li>每年花<b>十几万、几十万</b>块做医美——热玛吉、水光针轮番上阵;</li>
+      <li>皮肤表面亮了,貌似紧致了,<b>但过一个月又打回原形</b>;</li>
+      <li>外部刺激只是「催单」——<b>胶原的产能,由细胞的营养状态决定</b>。</li>
+     </ul>
+    </div>
+    <div class="strip">与其反复「催单」,不如先把<b>生产线</b>修好。</div>
+   </div>
+   <div class="imgcard"><img src="assets/medspa.jpg" alt="面部护理场景"><div class="cap">表面维修,解决不了内在的流失</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 06 隐性饥饿定义 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">EVIDENCE · CHINA CDC WEEKLY</div>
+  <h1 class="t">揭秘<em>「隐性饥饿」</em>——被忽视的全国性问题</h1>
+ </div>
+ <div class="body">
+  <div class="g46">
+   <div class="col">
+    <div class="card hl">
+     <h4>China CDC Weekly <small>中国疾病预防控制中心—官方外刊</small></h4>
+     <ul class="bullets sm">
+      <li>国内首个实现 <b>SCIE + SSCI 双收录</b>的英文期刊;</li>
+      <li>《中国成年人膳食维生素摄入量——中国 10 省》:2015–2017 年监测显示,18–59 岁中国成年人<b>普遍存在维生素摄入不足</b>,迫切需要针对性的营养政策和干预措施。</li>
+     </ul>
+    </div>
+    <div class="strip red">只有 <b>1.6%</b> 的成年人达到了预防非传染性慢性疾病(PI-NCD)的建议摄入量——这些发现突显了实施有效营养干预的迫切需要。</div>
+   </div>
+   <div class="imgcard"><img src="assets/cdc_paper.jpg" alt="China CDC Weekly 论文截图"><div class="cap">Dietary Vitamin Intake Among Chinese Adults — 10 省监测数据</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 07 三张底牌 -->
+<section class="slide divider" style="background-image:linear-gradient(rgba(8,12,21,.9),rgba(8,12,21,.9)),url(assets/bg_blue.jpg)">
+ <div class="chp">THE 3 CARDS · 三张底牌</div>
+ <h1>「隐性饥饿」加速衰老的 3 张底牌</h1>
+ <div class="den">HOW HIDDEN HUNGER ACCELERATES AGING</div>
+ <div class="tri">
+  <div class="c"><b>1</b><span>线粒体衰老</span></div>
+  <div class="ar">›</div>
+  <div class="c"><b>2</b><span>甲基化衰老</span></div>
+  <div class="ar">›</div>
+  <div class="c"><b>3</b><span>氧化应激衰老</span></div>
+ </div>
+</section>
+
+<!-- 08 底牌1:线粒体 John Gramer -->
+<section class="slide">
+ <div class="track"><div class="on">线粒体衰老</div><div>甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ① · MITOCHONDRIAL AGING</div>
+  <h1 class="t">线粒体衰老:91 岁物理学家的<em>「极限实验」</em></h1>
+ </div>
+ <div class="body">
+  <div class="imgcard dark" style="flex:1"><img src="assets/cramer_video.jpg" alt="John Gramer 访谈截图"><div class="cap">91 岁物理学家 John Gramer(左),移植 26 岁孙女的线粒体,为求突破人类寿命极限</div></div>
+  <div class="strip quote">「 我的目标是 122 岁以上。」—— John Gramer 博士</div>
+ </div>
+</section>
+
+<!-- 09 线粒体:古董iPhone -->
+<section class="slide">
+ <div class="track"><div class="on">线粒体衰老</div><div>甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ① · MITOCHONDRIAL AGING</div>
+  <h1 class="t">「明明没干啥,下午 2 点就累」——身体里的细胞像<em>古董 iPhone 4</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/cramer_book.jpg" alt="HOW TO LIVE MUCH LONGER 书封"><div class="cap">《HOW TO LIVE MUCH LONGER — The Mitochondrial DNA Connection》</div></div>
+   <div class="imgcard"><img src="assets/mtdna_diagram.jpg" alt="线粒体 DNA 遗传示意图"><div class="cap">线粒体 DNA · 母系遗传的「细胞发电厂」说明书</div></div>
+  </div>
+  <div class="strip red">细胞充不进去电,<b>人一定垮</b>。</div>
+ </div>
+</section>
+
+<!-- 10 NAD检测 -->
+<section class="slide">
+ <div class="track"><div class="on">线粒体衰老</div><div>甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ① · TEST IT</div>
+  <h1 class="t">好奇的话,测一下自己的<em>「NAD⁺」</em>水平吧!💎</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard dark"><img src="assets/nad_test.jpg" alt="NAD Test"><div class="cap">NAD Test · 细胞内 NAD 水平检测</div></div>
+   <div class="imgcard"><img src="assets/nad_report.jpg" alt="NAD 检测报告"><div class="cap">抗衰老因子 NAD⁺ 分析报告 · 检测是干预的前提</div></div>
+  </div>
+  <div class="strip">先有数,再谈补——NAD⁺ 水平直接反映<b>线粒体的产能状态</b>。</div>
+ </div>
+</section>
+
+<!-- 11 底牌1 WHY:PNAS -->
+<section class="slide">
+ <div class="track"><div class="on">线粒体衰老</div><div>甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ① · WHY · PNAS 美国国家科学院院刊</div>
+  <h1 class="t">营养不足时,身体的<em>「分诊分配」</em></h1>
+ </div>
+ <div class="body">
+  <div class="card hl" style="flex:none">
+   <h4>Triage Theory · 分诊理论</h4>
+   <div style="font-family:'Songti SC',serif;font-size:17px;line-height:1.85;color:#EDF3FA;margin-top:4px">“当微量营养素缺乏时,身体会启动<b style="color:#9FC0F0">「分诊分配」</b>——优先保障短期生存(ATP 生产),而牺牲长期健康(DNA 修复、线粒体维护)。这直接加速<b style="color:#9FC0F0">癌症、神经退行性病变和衰老</b>。”</div>
+  </div>
+  <div class="imgcard" style="flex:1"><img src="assets/pnas_paper.jpg" alt="PNAS 论文"><div class="cap">Ames BN. PNAS · Low micronutrient intake may accelerate aging via triage</div></div>
+  <div class="strip red">今天不缺能量,缺的是<b>用来修未来的原料</b>。</div>
+ </div>
+</section>
+
+<!-- 12 底牌2:甲基化 25% -->
+<section class="slide">
+ <div class="track"><div>线粒体衰老</div><div class="on">甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ② · METHYLATION AGING / 慢性炎症</div>
+  <h1 class="t">甲基化衰老:你的基因只决定<em>25%</em></h1>
+ </div>
+ <div class="body">
+  <div class="stats g3" style="flex:none">
+   <div class="statcell"><b>25<i>%</i></b><span>遗传决定</span></div>
+   <div class="statcell red"><b>75<i>%</i></b><span>由你自己决定</span></div>
+   <div class="statcell"><b>2872</b><span>对双胞胎研究</span></div>
+  </div>
+  <div class="imgcard" style="flex:1"><img src="assets/twins_clock.jpg" alt="双胞胎研究与甲基化时钟"><div class="cap">一项 2872 对双胞胎的开创性研究 · 长寿仅 25% 由遗传决定</div></div>
+  <div class="strip quote">「生物学衰老是可塑的,是你生活方式选择的直接结果。其余的 75%,由你自己决定并加以影响。」</div>
+ </div>
+</section>
+
+<!-- 13 底牌2 WHY:衰老开关 -->
+<section class="slide">
+ <div class="track"><div>线粒体衰老</div><div class="on">甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ② · WHY</div>
+  <h1 class="t">营养素充足时,<em>「坏基因」是关着的</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard dark"><img src="assets/dna_methyl.jpg" alt="DNA 甲基化示意图"><div class="cap">DNA 甲基化 · 给基因加上「开/关」的标记</div></div>
+   <div class="imgcard"><img src="assets/methyl_text.jpg" alt="甲基化时钟原理"><div class="cap">表观遗传时钟 · 生物学年龄可以被测量</div></div>
+  </div>
+  <div class="strip red">隐性饥饿会把「衰老开关」<b>一直开着</b>——开始发胖、发炎、失眠……等于强制身体进入<b>「快速衰老」程序</b>。💎</div>
+ </div>
+</section>
+
+<!-- 14 衰老检测 -->
+<section class="slide">
+ <div class="track"><div>线粒体衰老</div><div class="on">甲基化衰老</div><div>氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ② · TEST IT</div>
+  <h1 class="t">火出圈的<em>「衰老检测」</em>!💎</h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/blood_dna.jpg" alt="血液采样与甲基化检测"><div class="cap">血液样本的 DNA 甲基化模式 · 计算生物学年龄</div></div>
+   <div class="col">
+    <div class="card clin">
+     <h4>甲基化时钟:生物学年龄检测</h4>
+     <ul class="bullets sm">
+      <li>它可以比实际年龄更「老」,也可以更「年轻」;</li>
+      <li>是<b>干预效果的量化标尺</b>;</li>
+      <li>测得出,才管得住。</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 底牌3:人老珠黄 -->
+<section class="slide">
+ <div class="track"><div>线粒体衰老</div><div>甲基化衰老</div><div class="on">氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ③ · OXIDATIVE STRESS</div>
+  <h1 class="t">氧化应激衰老:所谓<em>「人老珠黄」</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/apple_oxidation.jpg" alt="苹果氧化对比"><div class="cap">同一颗苹果,一半新鲜,一半氧化——这就是<b>氧化应激</b></div></div>
+   <div class="imgcard"><img src="assets/fundus.jpg" alt="氧化应激与眼部病变"><div class="cap">从皮肤到晶状体——氧化,是写在全身的「生锈」</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 抗氧化救火 -->
+<section class="slide">
+ <div class="track"><div>线粒体衰老</div><div>甲基化衰老</div><div class="on">氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">底牌 ③ · ANTIOXIDANTS</div>
+  <h1 class="t">「抗氧化剂,稍微来点<em>救火</em>呀!」</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/antioxidant_cartoon.jpg" alt="抗氧化剂与自由基"><div class="cap">抗氧化剂:保护细胞免受自由基损伤 · 自由基:损伤细胞的不稳定分子</div></div>
+   <div class="imgcard"><img src="assets/vitamins_infographic.jpg" alt="维生素矿物质植物营养素"><div class="cap">抗氧化三大家族:维生素 / 矿物质 / 植物营养素</div></div>
+  </div>
+  <div class="strip">自由基之火不灭,抗氧化之水就要<b>一直续着</b>——尤其当「水」本来就不充足的时候。</div>
+ </div>
+</section>
+
+<!-- 17 定制化营养素 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">PERSONALIZED NUTRITION</div>
+  <h1 class="t">定制化营养素——只为<em>您 &amp; 现阶段</em>量身搭配</h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/meal_plan.jpg" alt="营养配餐"><div class="cap">适合一个人的营养,未必适合另一个人</div></div>
+   <div class="imgcard"><img src="assets/rainbow_gummies.jpg" alt="多种营养素"><div class="cap">把「个性化」拆到每一天</div></div>
+  </div>
+  <div class="strip">人们依赖标准化的营养建议——但<b>肠道菌群、遗传倾向</b>等因素都会显著影响营养物质的吸收和利用。</div>
+ </div>
+</section>
+
+<!-- 18 迪拜维他滴 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">IV DRIP · 实拍</div>
+  <h1 class="t">维他滴(IV Drip)——<em>图为:迪拜当地维他滴</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/iv_detox_hands.jpg" alt="DETOX 维他滴"><div class="cap">DETOX 配方 · 静脉营养直达</div></div>
+   <div class="imgcard"><img src="assets/iv_promo.jpg" alt="风靡欧美的 IV Drip"><div class="cap">风靡欧美名人圈的 IV Drip:美白 / 抗衰老 / 补充能量 / 健脑 / 美容</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 19 静脉急救包 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">IV DRIP · WHY IV</div>
+  <h1 class="t">静脉急救包——维他滴(<em>IV Drip</em>)</h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/iv_detox_bag.jpg" alt="DETOX 输液袋"><div class="cap">静脉输注 · 绕过胃肠道的营养直达通道</div></div>
+   <div class="col">
+    <div class="card hl">
+     <h4>维他滴保证机体有:</h4>
+     <ul class="bullets sm">
+      <li><b>充足的营养</b></li>
+      <li><b>适宜的甲基化水平</b></li>
+      <li><b>抗氧化能力</b></li>
+     </ul>
+    </div>
+    <div class="strip">——来共同<b>抵御衰老过程</b>。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 20 IV匹配 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">IV DRIP · PERSONALIZED PROTOCOL</div>
+  <h1 class="t">医生根据问题根源,匹配<em>最适合您的 IV drip</em></h1>
+ </div>
+ <div class="body">
+  <div class="chips" style="flex:none">
+   <span class="chip">NAD⁺?</span><span class="chip">抗炎?</span><span class="chip">维生素?</span><span class="chip">矿物质?</span><span class="chip hot">植物抗氧化剂?</span>
+  </div>
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/iv_stand.jpg" alt="IMMUNITY 与 MYERS COCKTAIL 输液"><div class="cap">免疫支持(IMMUNITY)与经典配方(MYERS COCKTAIL)</div></div>
+   <div class="imgcard"><img src="assets/iv_bali.jpg" alt="巴厘岛度假客人 IV 维养"><div class="cap">图为:巴厘岛度假客人 IV 维养 · In-Villa IV Service</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 21 回顾:氧化应激 -->
+<section class="slide">
+ <div class="track"><div>线粒体衰老</div><div>甲基化衰老</div><div class="on">氧化应激衰老</div></div>
+ <div class="head">
+  <div class="kicker">REVIEW · 回顾</div>
+  <h1 class="t">还记得这条<em>「衰老途径」</em>么?——「氧化应激衰老」</h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/antioxidant_cartoon.jpg" alt="抗氧化剂与自由基"><div class="cap">「抗氧化剂,稍微来点救火呀!」</div></div>
+   <div class="col">
+    <div class="card">
+     <h4>三张底牌 · 到此回顾</h4>
+     <ul class="bullets sm">
+      <li>① 线粒体衰老——细胞断电;</li>
+      <li>② 甲基化衰老——基因开关失控;</li>
+      <li>③ <b>氧化应激衰老</b>——生锈与焦化。</li>
+     </ul>
+    </div>
+    <div class="strip red">下一站:<b>调高自体抗氧化水平</b>。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 22 HBOT 引入 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">HBOT · HYPERBARIC OXYGEN THERAPY</div>
+  <h1 class="t">调高自体抗氧化水平:<em>高压氧舱(HBOT)</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/hbot_paper.jpg" alt="HBOT 循证综述"><div class="cap">HBOT 应用范围的循证综述</div></div>
+   <div class="imgcard"><img src="assets/hbot_text.jpg" alt="HBOT 文献正文"><div class="cap">Hyperbaric Oxygen Therapy · 机制与适应症综述</div></div>
+  </div>
+  <div class="strip">循证综述指出:HBOT 的应用范围覆盖<b>炎症、系统性疾病、新冠肺炎、癌症</b>……</div>
+ </div>
+</section>
+
+<!-- 23 HBOT机制 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">HBOT · MECHANISM</div>
+  <h1 class="t">高压氧舱(HBOT)的<em>独特运行机制</em></h1>
+ </div>
+ <div class="body">
+  <div class="imgcard" style="flex:1"><img src="assets/hbot_mechanism.jpg" alt="HBOT 运行机制示意图"><div class="cap">高压纯氧 → 高氧血症与高氧状态 → 生长因子 / 新生血管 / 免疫调节</div></div>
+  <div class="strip">让氧气以「高压」方式溶解入血——<b>唤醒人体自身的抗氧化与修复机制</b>。</div>
+ </div>
+</section>
+
+<!-- 24 HBOT经典途径 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">HBOT · CLASSIC PATHWAY</div>
+  <h1 class="t">经典抗衰途径:调高人体<em>抗氧化能力</em></h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/hbot_chamber.jpg" alt="高压氧舱设备"><div class="cap">高压氧舱 · 临床级设备</div></div>
+   <div class="col">
+    <div class="card hl"><h4>1 · 提高免疫力</h4><ul class="bullets sm"><li>增强白细胞<b>发现并摧毁入侵者</b>的能力。</li></ul></div>
+    <div class="card hl"><h4>2 · 促微血管、促生长因子</h4><ul class="bullets sm"><li>促进<b>新胶原蛋白</b>和<b>新皮肤细胞</b>的生成。</li></ul></div>
+    <div class="card hl"><h4>3 · 创伤愈合</h4><ul class="bullets sm"><li>促进人体自身的氧自由基清除机制,清除有害分子,<b>促进组织愈合</b>。</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 25 神经可塑性 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">HBOT · FRONTIER · NEUROPLASTICITY</div>
+  <h1 class="t">抗衰前沿发现:<em>神经可塑性</em></h1>
+ </div>
+ <div class="body">
+  <div class="grid2">
+   <div class="imgcard"><img src="assets/neuro_infographic.jpg" alt="HBOT 与大脑神经"><div class="cap">神经发生 · 突触生成 · 血管新生 · 抗炎</div></div>
+   <div class="col">
+    <div class="imgcard" style="flex:none"><img src="assets/hbot_neuro_paper.jpg" alt="HBOT 神经调控文献"><div class="cap">Hyperbaric oxygen therapy: a neuromodulatory therapy</div></div>
+    <div class="card clin"><h4>1 · 神经发生</h4><ul class="bullets sm"><li>改善<b>创伤性脑损伤</b>、难治性创伤后应激障碍(PTSD)。</li></ul></div>
+    <div class="card clin"><h4>2 · 突触生成</h4><ul class="bullets sm"><li>增强记忆、<b>提高认知功能</b>。</li></ul></div>
+    <div class="card clin"><h4>3 · 改变受损细胞中的代谢失衡</h4><ul class="bullets sm"><li>促进<b>神经回路的直接活化和修复</b>。</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 26 生命管理艺术 -->
+<section class="slide">
+ <div class="head">
+  <div class="kicker">OUR PHILOSOPHY</div>
+  <h1 class="t">前瞻的、专属的、卓越的<em>「生命管理艺术」</em></h1>
+ </div>
+ <div class="body">
+  <div class="g64">
+   <div class="imgcard"><img src="assets/philosophy.jpg" alt="科研剪影"><div class="cap">以研究的姿态,对待每一次诊疗</div></div>
+   <div class="col">
+    <div class="card hl">
+     <h4>与公立体系完全不同的哲学</h4>
+     <div style="font-family:'Songti SC',serif;font-size:19px;line-height:1.8;color:#EDF3FA;margin-top:4px">「 工匠精神,精益求精。 」</div>
+    </div>
+    <div class="strip">重启免疫系统,改写衰老时钟——<b>Immune Regulation &amp; Longevity Medicine</b>。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 27 尾页 -->
+<section class="slide cover" style="background-image:linear-gradient(rgba(5,8,15,.92),rgba(5,8,15,.92)),url(assets/bg_blue.jpg)">
+ <div class="brand">MY G.P CLINICS</div>
+ <img class="logo" src="assets/logo_full.png" alt="MY G.P CLINICS" style="width:34%;max-width:320px">
+ <h1 style="font-size:44px">THANK YOU</h1>
+ <div class="cta" style="margin-top:18px;font-size:14px;letter-spacing:.1em;color:#8E9BB2">吃好 · 睡好 · 活好 —— 如何做到 · MY G.P CLINICS · 2026.12.20</div>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="hud"><b id="hudCur">1</b> / <span id="hudTot"></span></div>
+<div id="navhint">← → 翻页 · 点击图片放大</div>
+<div id="toc"><button id="tocBtn">目录</button><div id="tocPanel"></div></div>
+<button id="prev">‹</button><button id="next">›</button>
+<div id="lb"><img id="lbimg" src="" alt=""><div class="lbcap" id="lbcap"></div></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+document.getElementById('hudTot').textContent=slides.length;
+function go(n){
+ if(n<0||n>=slides.length)return;
+ slides[cur].classList.remove('active');
+ cur=n;
+ slides[cur].classList.add('active');
+ document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+ document.getElementById('hudCur').textContent=cur+1;
+ if(!matchMedia('(max-width:760px)').matches)window.scrollTo(0,0);
+ else slides[cur].scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+ if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1);
+});
+function fit(){
+ if(matchMedia('(max-width:760px)').matches)return;
+ const s=Math.min(innerWidth/1280,innerHeight/720)*0.97;
+ document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);fit();
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.imgcard img');
+ if(img){lbimg.src=img.src;lbcap.textContent=img.closest('.imgcard').querySelector('.cap')?.textContent||img.alt;lb.classList.add('on');return}
+ if(e.target.closest('#lb'))lb.classList.remove('on');
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const tocPanel=document.getElementById('tocPanel');
+document.getElementById('tocBtn').onclick=e=>{e.stopPropagation();tocPanel.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!e.target.closest('#toc'))tocPanel.classList.remove('open')});
+slides.forEach((s,i)=>{
+ const k=s.querySelector('.kicker,.chp,.brand');
+ const h=s.querySelector('h1');
+ let label=(k?k.textContent.trim()+' · ':'')+(h?h.textContent.slice(0,20):'封面');
+ const a=document.createElement('a');
+ a.href='javascript:void(0)';
+ a.innerHTML='<b>'+(i+1)+'</b>'+label.replace(/<[^>]*>/g,'');
+ a.onclick=()=>{go(i);tocPanel.classList.remove('open')};
+ tocPanel.appendChild(a);
+});
+const hm=location.hash.match(/^#(\d+)$/);
+go(hm?(Math.min(Math.max(+hm[1]-1,0),slides.length-1)):0);
+</script>
+</body>
+</html>
